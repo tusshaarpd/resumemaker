@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume ATS Optimizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Resume ATS Optimizer</h1>
+      <p class="subtitle">Powered by Claude API &mdash; maximize your resume's alignment with any job description</p>
+    </header>
+
+    <form id="optimizeForm">
+      <!-- API Key -->
+      <section class="form-section">
+        <label for="apiKey">Anthropic API Key</label>
+        <div class="api-key-wrapper">
+          <input
+            type="password"
+            id="apiKey"
+            name="apiKey"
+            placeholder="sk-ant-..."
+            required
+          />
+          <button type="button" id="toggleKey" class="btn-icon" title="Show/Hide key">
+            <span id="eyeIcon">&#128065;</span>
+          </button>
+        </div>
+        <small>Your key is sent directly to the Anthropic API and is never stored.</small>
+      </section>
+
+      <!-- Resume Input -->
+      <section class="form-section">
+        <label>Resume</label>
+        <div class="tab-bar">
+          <button type="button" class="tab active" data-tab="upload">Upload File</button>
+          <button type="button" class="tab" data-tab="paste">Paste Text</button>
+        </div>
+        <div id="tab-upload" class="tab-content active">
+          <div class="dropzone" id="dropzone">
+            <p>Drag & drop your resume here or <span class="link">browse</span></p>
+            <p class="small">Supports PDF, DOCX, TXT, MD (max 5MB)</p>
+            <input type="file" id="resumeFile" name="resume" accept=".pdf,.docx,.txt,.md" hidden />
+          </div>
+          <div id="fileInfo" class="file-info hidden">
+            <span id="fileName"></span>
+            <button type="button" id="removeFile" class="btn-icon" title="Remove file">&times;</button>
+          </div>
+        </div>
+        <div id="tab-paste" class="tab-content">
+          <textarea
+            id="resumeText"
+            name="resumeText"
+            rows="10"
+            placeholder="Paste your resume text here..."
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- Job Description -->
+      <section class="form-section">
+        <label for="jobDescription">Job Description</label>
+        <textarea
+          id="jobDescription"
+          name="jobDescription"
+          rows="10"
+          placeholder="Paste the full job description here..."
+          required
+        ></textarea>
+      </section>
+
+      <button type="submit" id="submitBtn" class="btn-primary">
+        <span id="btnText">Optimize Resume</span>
+        <span id="btnSpinner" class="spinner hidden"></span>
+      </button>
+    </form>
+
+    <!-- Progress -->
+    <div id="progress" class="progress hidden">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <p id="progressText">Analyzing resume and job description...</p>
+    </div>
+
+    <!-- Results -->
+    <div id="results" class="results hidden">
+      <div class="results-tabs">
+        <button type="button" class="results-tab active" data-result="resume">Optimized Resume</button>
+        <button type="button" class="results-tab" data-result="report">Augmentation Report</button>
+      </div>
+
+      <div id="result-resume" class="result-content active">
+        <div class="result-actions">
+          <button type="button" class="btn-secondary" id="copyResume">Copy Markdown</button>
+          <button type="button" class="btn-secondary" id="downloadResume">Download .md</button>
+        </div>
+        <div id="resumeOutput" class="markdown-body"></div>
+      </div>
+
+      <div id="result-report" class="result-content">
+        <div class="result-actions">
+          <button type="button" class="btn-secondary" id="copyReport">Copy Markdown</button>
+          <button type="button" class="btn-secondary" id="downloadReport">Download .md</button>
+        </div>
+        <div id="reportOutput" class="markdown-body"></div>
+      </div>
+
+      <div class="usage-info" id="usageInfo"></div>
+    </div>
+
+    <!-- Error -->
+    <div id="error" class="error hidden">
+      <p id="errorText"></p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
